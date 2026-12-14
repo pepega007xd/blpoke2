@@ -20,11 +20,12 @@ clearly visible brightness.
 
 `blpoke2` uses kprobes, resolved by symbol name at load time, to:
 
-1. replace `convert_brightness_to_millipercent()` with a linear
-   userspace-to-millipercent mapping;
-2. replace `backlight_millipercent_to_pwm()` with a linear
-   millipercent-to-16-bit-PWM mapping;
-3. make `convert_brightness_to_user()` report the PWM value directly;
+1. keep `convert_brightness_to_millipercent()` linear;
+2. replace `backlight_millipercent_to_pwm()` with a CIE L* perceptual
+   curve, using an interpolated 257-entry LUT, to map to the full 16-bit
+   PWM range;
+3. make `convert_brightness_to_user()` apply the inverse curve so the
+   readback matches the slider position;
 4. reprogram the ABM table with `min_abm_backlight = 0`.
 
 A PM notifier reapplies the ABM setting after suspend/resume.  No private

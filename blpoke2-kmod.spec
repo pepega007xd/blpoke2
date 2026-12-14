@@ -6,7 +6,7 @@
 
 Name:           %{prjname}-kmod
 Version:        1.0.0
-Release:        4%{?dist}
+Release:        5%{?dist}
 Summary:        Full-range brightness for AMD ATIF-limited panels
 License:        GPL-2.0-only
 URL:            https://example.invalid/%{prjname}
