@@ -1,5 +1,7 @@
 # blpoke2
 
+*Note: this thing is completely ✨vibecoded✨*
+
 `blpoke2` is a small out-of-tree Linux kernel module that gives the built-in
 AMD eDP panel a full 0..65535 backlight range.
 
