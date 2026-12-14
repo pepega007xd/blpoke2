@@ -1,0 +1,15 @@
+# Kernel reference tree (not part of the module)
+/kernel/
+
+# Out-of-tree kernel build artifacts
+*.ko
+*.ko.xz
+*.o
+*.mod
+*.mod.c
+*.mod.o
+*.cmd
+.tmp_versions/
+Module.symvers
+modules.order
+Module.markers
